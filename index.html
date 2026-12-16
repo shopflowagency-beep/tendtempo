@@ -1,0 +1,440 @@
+<!doctype html><html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TendTempo · CRM для центрів розвитку та корекції</title><meta name="description" content="CRM для індивідуальних занять у центрах розвитку дітей. Пройдіть інтерактивне демо TendTempo від запису до звірки оплат.">
+<link rel="icon" href="favicon.svg"><link rel="apple-touch-icon" href="icon-180.png"><meta name="theme-color" content="#fff8ea"><meta property="og:type" content="website"><meta property="og:locale" content="uk_UA"><meta property="og:title" content="TendTempo · CRM для центрів розвитку та корекції"><meta property="og:description" content="Пройдіть одне заняття разом з адміністратором, фахівцем і керівником. Від запису в календарі до звірки оплат."><meta property="og:image" content="https://shopflowagency-beep.github.io/tendtempo/hero.webp"><meta property="og:image:alt" content="Дитина та фахівчиня складають арку з кубиків"><meta name="twitter:card" content="summary_large_image"><link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="style.css">
+<style>.pass,.cue{display:none}
+.day #demo.flow{padding:0;height:240vh;height:240svh;overflow-anchor:none}
+.flow>.wrap{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:22px}
+.day .flow #moments{margin:20px 0 16px}
+.day .flow .daytitle h2{font-size:clamp(34px,3.8vw,52px)}
+.day .flow .cue{display:block;color:#d4e4dc;font-size:15px;margin-top:8px}
+.day .flow .pass{display:inline-flex;font-size:15px;color:#d4e4dc}
+.day .flow .pass:hover{color:white;text-decoration:underline}
+.day .flow .under{margin-top:12px}
+.day .flow .under small{display:none}
+.day .flow #panel{min-height:400px}
+.day .flow .sheet{padding-block:18px}
+.day .flow .inside>.between:first-child{margin:18px 0 14px}
+.day .flow .line{padding-block:10px}
+.day .flow .inside small{margin-top:10px}
+.day .flow .slot{padding-block:14px}
+.day .flow .workspace{min-height:400px}
+@media(max-height:760px){.day .flow #moments{margin-block:14px}.day .flow #moments button{padding-block:9px}.day .flow>.wrap{padding-block:12px}}
+</style><style>
+.closeout{display:grid;grid-template-columns:46% 46%;gap:8%;align-items:center;padding:clamp(54px,7vw,114px) 0}
+.closeout h2,.rollout h2{margin:22px 0;font-size:clamp(35px,4vw,60px);text-wrap:balance}
+.notes{margin-top:30px}.notes b{font:700 22px 'Fixel Display';letter-spacing:-.02em}
+.notes p,.rollout p{font-size:17px;margin:6px 0 22px}
+.accountDemo{background:#ffbb81;padding:58px 9% 22px;border-radius:48% 48% 16px 16px;text-align:center;position:relative;isolation:isolate}
+.accountDemo:before{content:'';position:absolute;inset:30px 26px 0;border:2px dashed #c16f34;border-radius:50% 50% 0 0;z-index:-1}
+.accountDemo>small{margin-top:24px;padding:2px;background:#ffbb81}
+.bill{margin-top:18px;padding:28px 8% 36px;background:#fffefa;text-align:left;border-radius:10px 10px 0 0;box-shadow:0 12px 22px #83390222;position:relative}
+.bill:after{content:'';display:block;position:absolute;bottom:-9px;left:0;right:0;height:10px;background:linear-gradient(135deg,#fffefa 50%,transparent 50%) 0 0/18px 10px,linear-gradient(225deg,#fffefa 50%,transparent 50%) 0 0/18px 10px}
+.bill table{width:100%;margin:24px 0 16px;font-variant-numeric:tabular-nums;border-collapse:collapse;font-size:16px}
+.bill th,.bill td{text-align:right;padding:8px 0;border-bottom:1px dashed #bbc6bd;font-weight:400}.bill th:first-child{text-align:left}.bill thead th{font-size:14px;color:#51645f}.bill tr:last-child>*{font-weight:600}
+.bill .total{font:700 50px/1.1 'Fixel Display';letter-spacing:-.04em;margin-top:18px}
+.bill p{font-size:16px;min-height:6em;padding:12px;background:#eff2ec;border-radius:6px}
+.bill [data-state="1"]{background:#fff0d7;color:#723400}.bill [data-state="2"]{background:#e3f4ec}
+.bill .action{margin-top:16px;font-size:16px;padding:12px 16px;width:100%}
+.rollout{background:#e5eee7;padding:clamp(48px,6.5vw,110px) 0}.transfer{display:grid;grid-template-columns:repeat(3,1fr);gap:5%;margin:40px 0 22px;counter-reset:idx}.transfer>div{counter-increment:idx;border-top:1px solid #809a8f}
+.transfer>div:before{content:"0" counter(idx);display:block;font:600 16px 'Fixel Text';margin:21px 0 28px;color:#12604b}
+.transfer h3{font-size:clamp(23px,2vw,29px);margin-bottom:14px}
+.rollout details{border-top:1px solid #9faea6}.rollout details p{max-width:76ch;margin:16px 0 0}.rollout summary{font-size:19px}
+.day .end h2{max-width:13em}.day .end p{margin:14px 0 8px;max-width:49ch;font-size:18px}.day .end .action svg{transform:none}
+.day .storyhero .text p{max-width:26em}.day .trial,.day .action{font-weight:600}
+#requestForm label,#draft label{display:block;font-weight:600;font-size:15px}
+#requestForm input,#requestForm select{display:block;width:100%;font:400 16px 'Fixel Text';color:#143b39;background:white;border:1px solid #809791;border-radius:8px;margin:5px 0 15px;padding:12px}
+#requestForm small{margin:0 0 15px}#requestForm svg{transform:none}#draft textarea{font-weight:400}dialog{max-height:90dvh;overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+.day .end .between{gap:26px}
+@media(min-width:801px) and (max-width:1050px){header nav{gap:13px;font-size:14px}header .brand{font-size:22px}header .trial{font-size:14px;padding:9px 13px}.closeout{grid-template-columns:46% 50%;gap:4%}.accountDemo{padding-inline:6%}}
+@media(max-width:800px){.closeout{grid-template-columns:1fr;gap:12px}.accountDemo{width:min(100%,480px);margin:auto}.transfer{grid-template-columns:1fr;gap:0;margin:24px 0 0}.transfer>div:before{float:left;margin:18px 0 0}.transfer h3,.transfer p{margin-left:40px}.transfer h3{margin-top:16px}.transfer p,.notes p{font-size:16px}.bill{padding:22px 7% 26px}.accountDemo{padding:32px 5% 18px}.bill p{min-height:0}.day .end .wrap{gap:10px}.bill table,.bill .action{font-size:15px}.bill .between{gap:4px}.bill .total{font-size:43px}.rollout summary{font-size:17px}}
+@media(max-width:380px){.bill table,.bill thead th{font-size:13px}.bill .between{font-size:15px}.bill .action{font-size:14px;padding:12px 6px}.day .storyhero .text .action{font-size:15px}}
+
+</style><style>
+.day .plate .art{height:auto}
+.manual{font-size:15px;margin-top:12px;color:#d4e4dc}
+.flow .manual{display:none}
+.day .flow #panel{min-width:0}
+.day #moments{scroll-margin:20px}
+.day .slot.chosen{transition:box-shadow .3s ease,background-color .2s}
+.day .slot.chosen:hover{box-shadow:inset 7px 0 #f98939}
+.times{display:flex;gap:12px;margin:12px 0}
+.times button{flex:1;background:white;border:1px solid #75938a;border-radius:9px;font-size:19px}
+.times button[aria-pressed=true]{color:white;background:#143b39}
+#moveInfo{font-size:16px;min-height:4.7em;margin:8px 0 16px;padding:12px;background:#e5eee7;border-radius:8px}
+#moveInfo.clash{color:#833f13;background:#ffe2c4}
+#saveTime,.cardLink{width:100%;font-size:16px}
+#saveTime:disabled{background:#e2e5df;color:#50645e;cursor:not-allowed;transform:none}
+.cardLink{margin-top:8px}
+.journey{display:grid;grid-template-columns:48% 46%;gap:6%;align-items:center;margin:48px 0}
+.journey figure{position:relative;margin:0}
+.journey img{display:block;width:100%;height:auto;aspect-ratio:1.26;object-fit:cover;border-radius:44% 44% 12px 12px;box-shadow:-7px 8px #f4ad66}
+.journey .loop{position:absolute;width:24%;height:auto;right:-5%;top:0;color:#166156;overflow:visible}
+.rollout .transfer{grid-template-columns:1fr;margin:0;gap:0}
+.rollout .transfer>div{padding:21px 0 21px 56px;position:relative}
+.rollout .transfer>div:first-child{border:0}
+.rollout .transfer>div:before{position:absolute;left:0;top:21px;margin:0;background:#143b39;color:#fff8ea;border-radius:50%;width:37px;height:37px;display:grid;place-items:center}
+.rollout .transfer>div:nth-child(2):before{background:#ffac68;color:#143b39;border-radius:20px 20px 4px 4px}
+.rollout .transfer>div:last-child:before{border-radius:5px}
+.rollout .transfer h3{margin:0 0 8px}
+.rollout .transfer p{margin:0}
+.day .bridge{border:none}
+.day #faq{width:100%;max-width:none;padding:78px max(6%,(100% - 1264px)/2);background:#ffedcf;display:grid;grid-template-columns:35% 58%;gap:7%;align-items:start}
+.questions{position:sticky;top:52px}
+.questions h2{font-size:clamp(38px,4.2vw,62px)}
+.flight{width:78%;margin-top:28px;display:block;overflow:visible}
+.answers details{padding:20px 0;border-bottom-color:#b7ae93}
+.answers details:first-child{padding-top:0}
+.day .answers summary:after{background:#fff8ea}
+.day .answers details[open] summary:after{background:#143b39}
+.answers p{max-width:57ch}
+.day .end{padding-block:90px}
+@keyframes liftPaper{from{transform:translateY(16px) rotate(-1deg);opacity:.5}}
+@keyframes traceCurve{from{stroke-dashoffset:480}to{stroke-dashoffset:0}}
+@keyframes fly{from{opacity:0;transform:translate(-50px,30px) rotate(9deg)}}
+@media(prefers-reduced-motion:no-preference){
+ .journey.seen figure,.accountDemo.seen .bill{animation:liftPaper .55s ease-out backwards}
+ .journey.seen .loop path{stroke-dasharray:480;animation:traceCurve 1s .18s ease-out backwards}
+ .questions.seen .plane{transform-box:fill-box;transform-origin:center;animation:fly .76s ease-out backwards}
+ .questions.seen .route{animation:arcDraw 1.3s ease-out}
+ .rollout .transfer>div:before{transition:transform .28s}
+ .rollout .transfer>div:hover:before{transform:translateY(-3px) rotate(-7deg)}
+}
+@media (min-width:920px) and (max-height:740px){
+ .day .flow>.wrap{padding-block:12px;width:min(92%,1190px)}
+ .day .flow .daytitle h2{font-size:clamp(30px,3vw,40px)}
+ .day .flow #moments{margin:10px 0}
+ .day .flow #moments button{padding-block:7px;min-height:44px}
+ .day .flow #panel,.day .flow .workspace{min-height:340px}
+ .day .flow .sheet{padding:14px 3%}
+ .day .flow .meta{padding-bottom:8px}
+ .day .flow .inside>.between:first-child{margin:12px 0}
+ .day .flow .inside h3{font-size:24px}
+ .day .flow .slot{padding-block:11px}
+ .day .flow #moment strong{font-size:min(8.5vw,93px);margin:7px 0 14px}
+ .day .flow #moment p{font-size:16px}
+ .day .flow .under{margin-top:4px}
+ .day .flow .cue{margin-top:4px}
+ .day .flow .inside .action{margin-top:10px}
+ .day .flow .inside small{margin-top:7px}
+}
+@media(min-width:920px) and (max-height:600px){
+ .day .flow .daytitle h2{font-size:29px}
+ .day .flow .daytitle small,.day .flow .inside small:not([role=status]){display:none}
+ .day .flow .cue{position:absolute;right:0;top:calc(50% - 224px);font-size:14px}
+ .day .flow #panel,.day .flow .workspace{min-height:313px}
+ .day .flow .line{padding-block:7px}
+ .day .flow .amount{padding:9px}
+ .day .flow .inside>.between:first-child{margin:9px 0}
+ .day .flow .slot{padding-block:9px}
+ .day .flow #moments{margin:10px 0 6px}
+ .day .flow .under{margin:0}
+ .day .flow .sheet{padding:12px 3%}
+ .day .flow .meta{font-size:13px}
+}
+@media(max-width:919px){.day .workspace{grid-template-columns:1fr;gap:22px}#moment strong,#moment .ticks{display:none}.journey{grid-template-columns:1fr;gap:22px;margin:30px 0 12px}.journey figure{max-width:540px;width:94%;margin:auto}.journey img{aspect-ratio:1.5}.journey .loop{right:-2%;width:19%}.day #faq{grid-template-columns:1fr;gap:12px;padding-block:48px}.questions{position:relative;top:auto}.flight{display:none}.day .end{padding-block:54px}.day #moments{margin:16px 0 12px}.day .manual{font-size:14px;margin-top:6px}.rollout .transfer>div{padding:17px 0 17px 47px}.rollout .transfer>div:before{top:18px;width:32px;height:32px;font-size:14px}}
+@media(max-width:600px){
+ .day #moment p{margin-top:4px}.day #demo{padding:30px 0 20px}.day .workspace{gap:14px}.day .daytitle small{display:none}
+ .day .manual:after{content:' · Демо'}.day .daytitle h2{font-size:clamp(25px,7vw,34px)}
+ .day #moments button{padding:8px 0}.day #moments span{font-size:23px}
+ .day #moments{margin-top:14px}.day .inside .between{gap:6px}.day .inside .line{padding-block:9px}
+ .day .storyhero h1{font-size:10.1vw}.day .storyhero .text p{font-size:16px}
+ .day .closeout h2,.day .bridge h2,.day .questions h2,.day .rollout h2{font-size:clamp(30px,8.65vw,42px)}
+ .day .end h2{font-size:clamp(30px,8.65vw,42px)}.day .end p{font-size:17px}
+ .day .answers summary{font-size:17px;gap:10px}.day .answers p{margin-right:8px}
+ .day .rollout .label{align-items:flex-start}.day .rollout .label:before{margin-top:5px}
+ .day .rollout .transfer h3{font-size:21px}.day .bridge ol{min-width:0}
+ .day .inside .amount strong{white-space:nowrap}.day #saveTime{padding-inline:9px}
+ .day .bill table{font-variant-numeric:tabular-nums}
+}
+
+.day .brand img{width:clamp(150px,15vw,202px);height:auto;transition:none}
+.day .brand:hover img{transform:none}
+.day header{flex-wrap:nowrap}
+.day .rail .brand{display:none}
+.day .storyhero .text p{max-width:31em}
+.masWrap{padding:clamp(38px,6vw,84px) 0;border-bottom:1px solid #d7cebb;display:grid;grid-template-columns:18% 36% 40%;align-items:center;gap:3%}
+.masWrap h2{font-size:clamp(34px,3.8vw,52px);margin:14px 0 16px}
+.masWrap p{font-size:18px;margin:0;max-width:35ch}
+#masCat{width:100%;padding:0;display:block}
+#masCat img{display:block;width:100%;height:auto}
+#lookup{background:white;border:1px solid #e1dac9;border-radius:20px;box-shadow:0 12px 32px #143b390c;padding:18px 22px}
+#lookup label{display:flex;align-items:center;gap:10px;border-bottom:2px solid #20615a}
+#lookup svg{width:22px;flex-shrink:0}
+#query{font:inherit;min-width:0;width:100%;color:#143b39;padding:10px 0;border:none;background:transparent}
+#query:focus{outline:none}#lookup label:focus-within{outline:2px solid #00685c;outline-offset:3px;border-radius:4px}
+#query::placeholder{color:#536762}
+#hits{min-height:150px;padding:8px 0 0}
+#hits button{display:flex;justify-content:space-between;text-align:left;width:100%;font-size:16px;padding:10px 4px;gap:8px;border-bottom:1px solid #eef0ea}
+#hits button:last-child{border:0}#hits button:hover{background:#fff3dc}
+#hits small{font-weight:400;font-size:14px;color:#51665e}#hits p{margin:12px 0;font-size:16px}
+#hits .clearSearch{justify-content:start;text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){html:not(.quiet) #masCat:hover img{transform:rotate(-4deg);transition:transform .28s}}
+@media(max-width:940px){.masWrap{grid-template-columns:24% 1fr;gap:22px}.masWrap p{max-width:46ch}#lookup{grid-column:1/-1}.masWrap{max-width:620px}.day header nav{display:none}}
+@media(max-width:600px){.masWrap{gap:16px}.masWrap h2{font-size:27px;margin:6px 0}.masWrap p{font-size:16px}.masWrap .label{font-size:13px}#lookup{padding:12px 16px}.day header .trial{font-size:14px;padding:8px 12px}.day header .trial svg{display:none}.day .brand img{width:clamp(128px,39vw,158px)}}
+@media(max-width:919px){.day #demo.flow>.wrap{min-height:100svh;padding-block:10px}.day .flow .daytitle h2{font-size:clamp(25px,6.6vw,34px)}.day .flow .workspace{min-height:0;gap:10px}.day .flow #panel{min-height:0}.day .flow #moments{margin:14px 0 10px}.day .flow #moment h3{margin:0}.day .flow #moment p{font-size:15px;margin-bottom:0}.day .flow .cue{font-size:14px}.day .flow .sheet{padding:14px}.day .flow .under{margin:5px 0 0}.day .flow .under button{font-size:14px}.day .flow .inside>.between:first-child{margin:12px 0}.day .flow #moments button{font-size:clamp(12px,3.2vw,15px)}.day .flow .daytitle small{display:none}}
+</style><body><div id="site"></div>
+<dialog aria-labelledby="modalName"><form method="dialog"><button class="x" aria-label="Закрити">×</button></form><div id="content"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>',brand='<div class="brand"><img width="184" height="27" src="logo-primary.svg" alt="TendTempo"></div>',cta=`<button class="action" data-go="demo">Спробувати демо ${arrow}</button>`
+const steps=[
+['09:00','Адміністратор','Знайти час для Марти','Оксана проведе заняття о 10:30. У розкладі видно і фахівця, і кабінет, де чекатимуть на Марту.','Розклад'],
+['11:15','Фахівець','Передати спостереження','Після заняття Оксана відмічає присутність і записує, як Марта складала фразу. Колега побачить це перед наступною зустріччю.','Картка дитини'],
+['17:30','Керівник','Звірити оплату','Заняття коштує 550 грн. Після зарахування 200 грн авансу залишається 350 грн до сплати. Кожну суму можна пояснити родині.','Рахунок']]
+const slots=[['09:15','Лев Б.','Корекційне заняття','Олена М.','2'],['10:30','Марта К.','Заняття з логопедом','Оксана Г.','2'],['11:30','Ніка Р.','Сенсорна інтеграція','Андрій К.','3']]
+let step=0,mode='story',paid=false
+const story=`<section class="storyhero"><div class="text"><div class="label">CRM для центрів розвитку та корекції</div><h1>Кожній дитині<br>свій <span>темп.<svg aria-hidden="true" viewBox="0 0 220 23"><path d="M3 19 Q86 -1 212 10 Q132 7 70 20" fill="none" stroke="#f98939" stroke-width="6" stroke-linecap="round"/></svg></span></h1><p>Плануйте заняття, діліться спостереженнями з колегами й ведіть облік оплат у TendTempo.</p>${cta}</div><img class="art" src="hero.webp" width="1254" height="1254" fetchpriority="high" alt="Фахівчиня та дівчинка разом складають арку з дерев’яних блоків"></section>`
+function panel(){
+ let inner=[
+ `<div class="between"><h3>Понеділок, 14 грудня</h3><span class="sub">3 заняття</span></div>${slots.map(([time,name,service,staff,room],i)=>`<button class="slot ${i===1?'chosen':''}" data-slot="${i}"><strong>${time}</strong><b>${name}</b><span>${service}</span><span>${staff}</span><span>Каб. ${room}</span>${arrow}</button>`).join('')}<small>${slots[1][0]==="10:30"?"Відкрийте заняття Марти, щоб змінити час.":"Заняття Марти перенесено на 10:00."}</small>`,
+ `<div class="between"><h3>Марта К.</h3><span class="sub">Оксана Г. · 11:15</span></div><div class="line"><b>Спільна ціль</b><div>Складати фрази з трьох слів під час гри.</div></div><div class="line"><b>Спостереження</b><div>Марта сказала «Дай мені кубик» без підказки. Наступного разу спробуємо з іншими предметами.</div></div><small>Приклад спільного запису для призначених фахівців.</small>`,
+ `<div class="between"><h3>Рахунок Марти</h3><span class="sub">14 грудня</span></div><div class="between line">Заняття з логопедом <b>550 ₴</b></div><div class="between line">${paid?'Зараховано з авансу':'Доступний аванс'} <b>200 ₴</b></div><div class="between amount">${paid?'До сплати':'Сума заняття'} <strong>${paid?'350':'550'} ₴</strong></div>${paid?'<small role="status">Аванс зараховано. Нарахування закрито частково.</small><button class="undo" data-go="apply">Повторити приклад</button>':'<button class="action" data-go="apply">Зарахувати аванс</button>'}`
+ ][step]
+ $('#panel').innerHTML=`<div class="rail">${brand}<nav>${steps.map((s,i)=>`<button data-tab="${i}" aria-pressed="${i===step}">${s[4]}</button>`).join('')}</nav></div><div class="sheet"><div class="between meta">Південний центр　/　${steps[step][4]}<b>${steps[step][1]}</b></div><div class="inside">${inner}</div></div>`
+}
+const sky=`<svg class="sky" viewBox="0 0 600 600" aria-hidden="true">
+<path class="orbit" fill="none" stroke="#dc7336" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="2 10" d="M-16 295A316 316 0 0 1 615 295"/>
+<g fill="none" stroke="#143b39" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path class="bird" d="M-3 72 Q18 66 29 82 Q31 57 60 49"/><path class="bird second" d="M54 23 Q66 20 74 31 Q82 13 98 14"/></g>
+<g class="rays" stroke="#f98939" stroke-width="6" stroke-linecap="round"><path d="M506 31l11-29"/><path d="M531 48l29-30"/><path d="M555 76l33-14"/></g>
+</svg>`
+const toys=`<button type="button" class="toys" data-go="toys" aria-label="Ще раз скласти арку з кубиків" title="Ще раз скласти арку">
+<svg viewBox="0 0 500 208" aria-hidden="true">
+<defs><filter id="fibres" x="0%" y="0%" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".52" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><clipPath id="blocks"><path d="M10 187v-40h40v40Zm47 0a47 47 0 0 1 94 0ZM157 187v-59a90 90 0 0 1 180 0v59h-44v-59a46 46 0 0 0-92 0v59ZM345 187v-73l35-39 35 39v73ZM420 187a35 35 0 0 1 70 0Z"/></clipPath></defs>
+<ellipse cx="250" cy="188" rx="246" ry="5" fill="#143b39" opacity=".12"/>
+<g class="piece" style="--d:0ms"><rect x="157" y="128" width="44" height="59" rx="2" fill="#143b39"/><path d="M167 130v55m7-55v55" stroke="#45766b" stroke-width="2"/></g>
+<g class="piece" style="--d:80ms"><rect x="293" y="128" width="44" height="59" rx="2" fill="#ec7e32"/><path d="M294 129l42 56h-42Z" fill="#ffac68"/></g>
+<g class="piece" style="--d:245ms"><path d="M157 128a90 90 0 0 1 180 0h-44a46 46 0 0 0-92 0Z" fill="#ff9a4c"/><path d="M181 128a66 66 0 0 1 132 0" fill="none" stroke="#ffe0ad" stroke-width="3"/><path d="M224 41q24-6 46 0l-11 42q-12-3-24 0Z" fill="#18524c"/></g>
+<g class="piece" style="--d:145ms"><path d="M57 187a47 47 0 0 1 94 0" fill="#307565"/><path d="M76 187a28 28 0 0 1 56 0" fill="#143b39"/><rect x="10" y="147" width="40" height="40" rx="2" fill="#ffac68"/></g>
+<g class="piece" style="--d:200ms"><path d="M345 187v-73h70v73Z" fill="#143b39"/><path d="M364 187v-34a16 16 0 0 1 32 0v34Z" fill="#639689"/><path d="M420 187a35 35 0 0 1 70 0Z" fill="#ffac68"/></g>
+<g class="piece" style="--d:410ms"><path d="M345 114l35-39 35 39Z" fill="#ee7a33"/></g>
+<g class="piece" style="--d:525ms"><circle cx="104" cy="117" r="22" fill="#ec7936"/><path d="M94 111q4-6 10-6" fill="none" stroke="#ffcf96" stroke-width="4" stroke-linecap="round"/></g>
+<g class="ball"><circle cx="247" cy="163" r="24" fill="#24695f"/><path d="M224 163a23 23 0 0 1 46 0" fill="#143b39"/></g>
+<rect width="500" height="200" opacity=".22" clip-path="url(#blocks)" filter="url(#fibres)"/>
+<g class="spark" fill="none" stroke="#ed7c34" stroke-linecap="round" stroke-width="4"><path d="M235 21l-9-13m22 11V3m12 18l9-13"/></g>
+</svg></button>`
+const motionControl=`<button type="button" class="motionToggle" data-go="motion" aria-pressed="false" aria-label="Анімації"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h16a3 3 0 1 0-3-3M4 16h9a3 3 0 1 1-3 3"/></svg><span></span></button>`
+let observer,quiet=false,preference
+if(typeof matchMedia==='function'){
+ preference=matchMedia('(prefers-reduced-motion: reduce)')
+ quiet=preference.matches
+ preference.addEventListener?.('change',e=>{quiet=e.matches;motionState();fitFlow()})
+}
+function motionState(){
+ if(!document.documentElement)return
+ document.documentElement.classList.toggle('quiet',quiet&&mode==='day')
+ const b=$('.motionToggle')
+ if($('.toys')){$('.toys').disabled=quiet;$('.toys').title=quiet?'':'Ще раз скласти арку'}
+ if(b){b.disabled=!!preference?.matches;b.setAttribute('aria-pressed',String(!quiet));b.querySelector('span').textContent=quiet?'Рух вимкнено':'Рух увімкнено'}
+}
+function animateScene(){
+ observer?.disconnect()
+ motionState()
+ if(mode!=='day'||typeof IntersectionObserver==='undefined')return
+ observer=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){
+   entry.target.classList.add('seen')
+   observer.unobserve(entry.target)
+  }
+ },{threshold:.14})
+ document.querySelectorAll('.toys,.bridge ol,.daytitle,.end,.workspace,.journey,.questions,.accountDemo').forEach(el=>observer.observe(el))
+}
+function timeFace(value){
+ return [...value].map((x,i)=>`<span style="--n:${i}">${x}</span>`).join('')
+}
+function changeTab(){
+ let nav=$('#moments')
+ nav.style?.setProperty('--position',step)
+}
+
+
+const day=story.replace('Кожній дитині<br>свій','У кожної дитини<br>свій').replace('Плануйте заняття, діліться спостереженнями з колегами й ведіть облік оплат у TendTempo.','У TendTempo адміністратор планує заняття, фахівець фіксує прогрес дитини, а керівник бачить, що вже оплачено.').replace('Спробувати демо','Спробувати демо').replace('<img class="art"','<div class="plate"><img class="art"').replace('</section>',sky+'</div></section>')
+const moments=[
+ ['09:00','Адміністратор','Записати Марту','Ірина знайшла вільний час у логопеда й закріпила кабінет. Відкрийте заняття Марти о 10:30.'],
+ ['11:15','Фахівець','Помітити зміни','Оксана записує, яку фразу Марта сказала без підказки під час гри. Колега побачить, з чого почати наступну зустріч.'],
+ ['17:30','Керівник','Звірити рахунок','Родина вже внесла 200 грн. Зарахуйте аванс і перевірте, яку суму залишилося сплатити за заняття.']]
+const closeout=`<section class="closeout wrap" id="benefits"><div><div class="label">Для керівника центру</div><h2>Чи сходяться суми за день?</h2><p>Перевірте, чи всі заняття відмічені та чи правильно записані оплати. Спробуйте знайти розбіжність у прикладі.</p><div class="notes"><b>Хто був на занятті?</b><p>В огляді дня видно записи без відмітки. Фахівець може уточнити присутність у своєму розкладі.</p><b>Чи збігаються оплати?</b><p>Порівняйте готівку й банківські надходження окремо. Навіть якщо загальна сума збігається, спосіб оплати міг бути вказаний помилково.</p></div></div>
+<div class="accountDemo"><div class="bill"><div class="between"><b>Звірка за день</b><small>14 грудня</small></div><div class="total">980 ₴</div><small>Записано в CRM за всі заняття</small>
+<table><thead><tr><th>Оплата</th><th>У CRM</th><th>За звітом</th></tr></thead><tbody><tr><th>Готівка</th><td id="cash">500 ₴</td><td>450 ₴</td></tr><tr><th>Банк</th><td id="bank">480 ₴</td><td>530 ₴</td></tr><tr><th>Разом</th><td>980 ₴</td><td>980 ₴</td></tr></tbody></table>
+<p id="diff" role="status">Обидва підсумки однакові. Чи правильно записані окремі оплати?</p><button id="review" data-go="review" class="action">Перевірити суми</button></div><small>Демо · Суми введено вручну</small></div></section>`
+const rollout=`<section class="rollout" id="transition"><div class="wrap"><div class="label">Перехід із таблиць або іншої CRM</div><h2>Почніть з одного розкладу</h2><div class="journey"><figure><img src="planning.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="Дві колеги за столом разом планують тиждень у центрі"><svg class="loop" viewBox="0 0 170 110" aria-hidden="true"><path d="M5 80Q34 10 69 44C115 102 28 115 56 50Q74 14 150 20M131 8l23 13-21 17" stroke="currentColor" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></figure><div class="transfer"><div><h3>Перевірте на прикладі</h3><p>Оберіть типову ситуацію. Наприклад, двоє фахівців претендують на один кабінет. У календарі перевіримо збіги за дитиною, фахівцем і кабінетом.</p></div><div><h3>Звірте доступи</h3><p>На тестових профілях перевіримо, що бачать власник, адміністратор і фахівець. Окремо розглянемо приватні нотатки й тимчасову заміну колеги.</p></div><div><h3>Підготуйте дані</h3><p>На прикладі таблиці узгодимо, як перенести картки дітей і контакти родин. Для знайомства достатньо вигаданих записів.</p></div></div></div><details><summary>Що варто знати до перенесення бази?</summary><p>Окремо обговоримо дублікати, залишки авансів та історію оплат. Перед роботою з реальними даними необхідно завершити перевірку доступів, захисту даних та умов їх обробки. Для першого дзвінка жодні файли клієнтів не потрібні.</p></details></div></section>`
+const formView=`<p>Створіть чернетку для 20-хвилинної зустрічі й надішліть її у відповідь на запрошення. Не додавайте відомості про дітей.</p>
+<form id="requestForm"><label>Назва центру<input name="center" maxlength="90" autocomplete="organization" required pattern=".*\\S.*" placeholder="Наприклад, Південний центр"></label>
+<label>Робоча електронна пошта<input name="email" type="email" required maxlength="150" autocomplete="email" placeholder="name@example.com"></label>
+<label>Що хочете перевірити?<select id="topic" name="topic"><option>Розклад і перенесення занять</option><option>Спільні цілі та приватні нотатки</option><option>Аванси й звірка оплат</option><option>Перехід з іншої CRM</option><option>Умови пілоту</option></select></label>
+<small>Форма створює чернетку на цьому пристрої. Автоматичне надсилання ще не підключене.</small>
+<button class="action" type="submit">Підготувати запит ${arrow}</button></form>
+<div id="draft" hidden><label>Ваш запит<textarea rows="6" readonly></textarea></label><div class="between"><button class="action" data-go="copy">Скопіювати</button><button data-go="edit">Змінити</button></div><small role="status" id="copyMsg">Запит готовий. Скопіюйте й надішліть його в чаті, де отримали це посилання.</small></div>`
+let checkStep=0
+function reconcile(){
+ checkStep=(checkStep+1)%3
+ $('#cash').textContent=checkStep===2?'450 ₴':'500 ₴'
+ $('#bank').textContent=checkStep===2?'530 ₴':'480 ₴'
+ $('#diff').textContent=['Обидва підсумки однакові. Чи правильно записані окремі оплати?','У CRM готівки на 50 ₴ більше, а банківських оплат на 50 ₴ менше. Перевірте спосіб оплати у журналі.','Після виправлення способу оплати готівка й банк збігаються зі звітом. Загальна сума лишилася 980 ₴.'][checkStep]
+ $('#review').textContent=['Перевірити суми','Показати після виправлення','Повторити приклад'][checkStep]
+ $('#diff').setAttribute('data-state',checkStep)
+}
+function requestDemo(){
+ show('Знайомство з TendTempo',formView)
+ const form=$('#requestForm')
+ form.onsubmit=e=>{
+ e.preventDefault()
+ const values=new FormData(form)
+ $('#draft textarea').value=`Добрий день! Центр «${values.get('center').trim()}» хоче познайомитися з TendTempo. Цікавить тема «${values.get('topic')}». Коли вам зручно провести 20-хвилинну демонстрацію? Наш контакт — ${values.get('email').trim()}`
+ form.hidden=true;$('#draft').hidden=false;$('#copyMsg').textContent='Чернетка готова. Скопіюйте й надішліть її у відповідь на запрошення.';$('#draft textarea').focus()
+ }
+}
+function copyDraft(){
+ const t=$('#draft textarea'),notice=$('#copyMsg')
+ t.focus();t.select();notice.textContent='Скопіюйте виділений текст вручну.'
+ navigator.clipboard?.writeText(t.value).then(()=>notice.textContent='Скопійовано. Надішліть текст у відповідь на запрошення.').catch(()=>{})
+}
+
+
+
+const masSection=`<section class="masWrap wrap" id="search"><button id="masCat" aria-label="Мас. Перейти до пошуку" data-go="find"><img width="320" height="320" src="mas0.svg" alt=""></button>
+<div><div class="label">Мас · Демо пошуку</div><h2>Де запис Марти?</h2><p>Мас допоможе знайти потрібний екран. Введіть «Марта», «календар» або «аванс» і відкрийте результат.</p></div>
+<div id="lookup" role="search" aria-label="Пошук у демо"><label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input id="query" type="search" placeholder="Ім’я або розділ" aria-label="Ім’я або розділ" maxlength="70" autocomplete="off"></label><div id="hits" aria-live="polite"></div></div></section>`
+function searchMas(value){
+ const q=value.trim().toLowerCase().replace(/[.,’']/g,'').split(/\s+/)
+ const data=[['Календар','Розклад','запис заняття кабінет час розклад календар логопед'],['Марта К.','Картка дитини','марта марти марту картка діти дитина дитину спостереження цілі фахівець'],['Рахунок Марти','Оплати','марта марти рахунок аванс оплата оплати фінанси залишок керівник']]
+ const hits=data.map(([a,b,k],i)=>q.every(w=>k.includes(w))?`<button data-result="${i}"><span>${a}</span><small>${b}</small></button>`:'').join('')
+ $('#hits').innerHTML=hits||'<p>У демо є лише розклад, картка Марти та її рахунок.</p><button class="clearSearch" data-go="clear">Показати всі результати</button>'
+ if(!quiet)$('#masCat img').src='mas'+(!value.trim()?0:hits?2:1)+'.svg'
+}
+function mountSearch(){
+ const input=$('#query')
+ input.oninput=()=>searchMas(input.value)
+ input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#hits button[data-result]')?.click()}if(e.key==='Escape'){input.value='';searchMas('')}}
+ searchMas('')
+}
+
+const dayDemo=`<section id="demo"><div class="wrap"><div class="daytitle"><h2>Одне заняття. Три ролі.</h2><small>Вигадані дані</small></div><nav id="moments" aria-label="Робочий день центру">${moments.map(([time,role],j)=>`<button data-tab="${j}"><span>${time}</span>${role}</button>`).join('')}</nav><div class="workspace"><div id="moment" aria-live="polite"></div><div id="panel"></div></div><div class="under between"><small>14 грудня　/　Південний центр</small><button class="link" id="next" data-go="next"></button></div></div></section>
+${masSection}${closeout}${rollout}<section class="bridge wrap"><div><div class="label">Перше знайомство</div><h2>Покажемо на вашому прикладі</h2><button class="trial" data-go="pilot">Підготувати запит ${arrow}</button>${toys}</div><ol><li><b>Оберіть випадок із практики</b><p>Наприклад, двоє фахівців працюють з однією дитиною або родина переносить уже оплачене заняття.</p></li><li><b>Пройдімо його за 20 хвилин</b><p>Під час демонстрації використаємо вигадані імена й суми. База центру залишиться у вас.</p></li><li><b>Порівняймо з вашими правилами</b><p>Звіримо доступ до нотаток, оплату пропусків і використання авансів. Зафіксуємо, що потрібно змінити до пілоту.</p></li></ol></section>`
+function moment(){
+ changeTab()
+ let [time,role,title,para]=moments[step]
+ if(step===0)para=slots[1][0]==='10:30'?'Родина просить прийти раніше. Відкрийте запис Марти о 10:30 і знайдіть вільний час у кабінеті 2.':'Зустріч перенесено на 10:00. Попередній час звільнився, а в розкладі залишився один запис.'
+ if(step===2&&paid){title='Аванс зараховано';para='Із 550 грн за заняття родина вже сплатила 200 грн авансом. Залишилося сплатити 350 грн.'}
+ document.querySelectorAll('#moments button').forEach((b,j)=>b.setAttribute('aria-pressed',j===step))
+ $('#moment').innerHTML=`<div class="ticks" aria-hidden="true">${Array.from({length:33},(_,i)=>`<i style="--i:${i};height:${i%4?10:21}px" class="${i===[0,8,32][step]?'on':''}"></i>`).join('')}</div><strong aria-label="${time}">${timeFace(time)}</strong><h3>${title}</h3><p>${para}</p>`
+}
+const commonQuestions=[
+ ['Чи підходить TendTempo нашому центру?','Першу версію ми створюємо для приватних інклюзивних і корекційних центрів з однією локацією та індивідуальними заняттями. Якщо ваш основний формат — групи, абонементи або кілька філій, поточна версія поки не покриє ці процеси.'],
+ ['Чи можна залишити чинну CRM на час знайомства?','Так. Для демонстрації ми підготуємо тестові картки й розклад. Ви зможете порівняти той самий сценарій у двох системах, зберігаючи облік у звичному місці.'],
+ ['Хто бачить контакти й нотатки?','У картці дитини команда працює зі спільними цілями та спостереженнями. Приватна нотатка призначена лише її автору. Доступ до сімейних контактів для фахівця задають окремо. Фінанси ведуть адміністратор і власник.'],
+ ['Як враховується пропуск заняття?','Нарахування виникає за відвідане платне заняття. За поточними правилами відсутність і скасування не створюють нарахувань. Якщо у вашому центрі діє плата за пізнє скасування, обговорімо це до пілоту.'],
+ ['Чи можна оплатити заняття через TendTempo?','Адміністратор записує отриману готівку або банківську оплату вручну. Система веде внутрішній облік. Проведення платежів, фіскальні чеки та синхронізація з банком до цієї версії не входять.'],
+ ['Яка вартість і коли можна почати?','Зараз ми готуємося до пілоту. Спочатку пропонуємо 20-хвилинне знайомство на прикладі вашого робочого процесу. Тривалість тесту, супровід і ціну подальшого користування узгодимо з вами до старту.']
+]
+function render(){
+ mode='day'
+ step=0;paid=false;document.body.className=mode; $('dialog').close()
+ $('#site').innerHTML=`<header class="wrap">${brand}<nav><button data-go="demo">Демо</button><button data-go="transition">Перехід</button><button data-go="faq">Запитання</button></nav><button class="trial" data-go="pilot">Запит на демо ${arrow}</button></header>
+ <main>${day}${dayDemo}<section id="faq" class="wrap"><div class="questions"><h2>Питання перед стартом</h2><svg aria-hidden="true" class="flight" viewBox="0 0 340 190"><path class="route" d="M4 150c96 7 162-65 115-85s-36 110 37 74q60-31 80-80" stroke="#28665b" stroke-dasharray="4 9" stroke-width="3" stroke-linecap="round" fill="none"/><g class="plane"><path fill="#f5893a" d="M178 44L329 8l-64 100-26-41-29 12 5-23Z"/><path fill="#174941" d="M210 79l5-23 114-48-90 59Z"/><path fill="#ffbc7f" d="M329 8l-90 59 26 41Z"/><path fill="#336c61" d="M210 79l29-12 90-59Z"/></g><path fill="#ffac68" d="M38 81a19 19 0 1 1 0-38 19 19 0 1 1 0 38"/></svg></div><div class="answers">${commonQuestions.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></section>
+ <section class="end"><div class="wrap between"><div><h2>Запрошуємо центри до пілоту</h2><p>Почнімо з розмови про один робочий день. За 20 хвилин перевіримо, чи підходить TendTempo вашій команді.</p></div><button class="action" data-go="pilot">Підготувати запит ${arrow}</button></div></section></main>
+ <footer class="wrap between">${brand}<small>Підготовка до пілоту</small>${motionControl}<button data-go="top">Нагору ↑</button></footer>`
+ update();animateScene();window.scrollTo({top:0,behavior:'instant'})
+}
+function update(){if(mode==="day")moment();panel();$('#next').innerHTML=['Переглянути ціль','Звірити оплату','До розкладу'][step]+arrow}
+function bookingDemo(){
+ let now=slots[1][0],alternative=now==='10:30'?'10:00':'10:30'
+ show('Марта К. · '+now,`<p>Заняття з логопедом · 45 хв<br>Оксана Г. · Кабінет 2</p><div id="moveOptions" role="group" aria-label="Новий час"><b>Перенести на інший час</b><div class="times"><button data-time="09:30" aria-pressed="false">09:30</button><button data-time="${alternative}" aria-pressed="false">${alternative}</button></div><p role="status" id="moveInfo">Виберіть час, щоб перевірити розклад.</p></div><button class="action" disabled id="saveTime" data-go="saveTime">Підтвердити перенесення</button><button data-go="card" class="cardLink">Відкрити картку Марти ${arrow}</button>`)
+}
+function show(title,html){$('#content').innerHTML=`<h2 id="modalName">${title}</h2>${html}`;$('dialog').showModal()}
+function scroll(id){$(id).scrollIntoView({block:'start'});$(id).setAttribute('tabindex','-1');$(id).focus({preventScroll:true})}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button');if(!b)return
+ let {go,tab,slot,clock:c}=b.dataset
+ if(go==='find'||go==='clear'){if(go==='clear'){$('#query').value='';searchMas('')}$('#query').focus();return}
+ if(b.dataset.result!=null){step=Number(b.dataset.result);update();if(!positionRole())$('#demo').scrollIntoView({block:'start',behavior:'instant'});$('#moments [aria-pressed=true]').focus({preventScroll:true});return}
+ if(tab!=null||c!=null){step=+(tab??c);update();positionRole();$(tab!=null?'[data-tab="'+step+'"]':'[data-clock="'+step+'"]').focus({preventScroll:true})}
+ if(slot==='1'){bookingDemo();return}
+ if(b.dataset.time){
+ const chosen=b.dataset.time
+ $('#moveOptions').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))
+ const clash=chosen==='09:30'
+ $('#moveInfo').textContent=clash?'Кабінет 2 зайнятий до 10:00. Спробуйте пізніший час.':'Кабінет і фахівчиня вільні. Заняття триватиме до '+(chosen==='10:00'?'10:45.':'11:15.')
+ $('#moveInfo').classList.toggle('clash',clash)
+ $('#saveTime').disabled=clash
+ $('#saveTime').dataset.newTime=chosen
+ return
+ }
+ if(go==='saveTime'){
+ let chosen=b.dataset.newTime
+ if(!['10:00','10:30'].includes(chosen))return
+ slots[1][0]=chosen;$('dialog').close();update();$('#panel [data-slot="1"]').focus({preventScroll:true});return
+ }
+ if(slot!=null){let [time,name,service,staff,room]=slots[slot];show(name+' · '+time,`<p>${service}<br>${staff} · Кабінет ${room}<br>14 грудня · 45 хвилин</p>${slot==='1'?'<button class="action" data-go="card">Відкрити картку Марти</button>':'<button class="action" data-go="back">До розкладу</button>'}`)}
+ if(go==='motion'){quiet=!quiet;motionState();fitFlow();return}
+ if(go==='toys'){if(!quiet){b.classList.remove('seen');void b.offsetWidth;b.classList.add('seen')}return}
+ if(go==='back')$('dialog').close()
+ if(go==='next'||go==='card'){$('dialog').close();step=go==='card'?1:(step+1)%3;update();if(positionRole()){$('#moments [aria-pressed=true]').focus({preventScroll:true});return}scroll(mode==='day'?'#moments':'#panel')}
+ if(go==='apply'){paid=!paid;panel();if(mode==='day'){
+  if(paid&&document.documentElement)$('#panel small[role="status"]').insertAdjacentHTML('afterbegin','<svg class="badgeTick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M3 13l6 6 12-14"/></svg>')
+  moment()
+ }$('[data-go="apply"]').focus({preventScroll:true})}
+ if(go==='transition'||go==='skip'||go==='faq'||go==='top'){
+ skip=true
+ let target=go==='transition'?'#transition':go==='skip'?'#search':go==='faq'?'#faq':'header'
+ $(target).scrollIntoView({block:'start',behavior:'instant'})
+ $(target).setAttribute('tabindex','-1');$(target).focus({preventScroll:true})
+ requestAnimationFrame(()=>{skip=false;queueFlow()});return
+ }
+ if(go==='demo')scroll('#demo')
+ if(go==='top')scroll('header')
+ if(go==='review')reconcile()
+ if(go==='pilot')requestDemo()
+ if(go==='copy')copyDraft()
+ if(go==='edit'){$('#draft').hidden=true;$('#requestForm').hidden=false;$('#topic').focus()}
+})
+
+let flowOn=false, flowFrame=0, flowResize, skip=false
+function positionRole(){
+ if(!flowOn)return false
+ const box=$('#demo'),run=box.offsetHeight-$('#demo>.wrap').offsetHeight
+ window.scrollTo({top:window.scrollY+box.getBoundingClientRect().top+run*[.08,.5,.92][step],behavior:'instant'})
+ return true
+}
+function follow(){
+ flowFrame=0
+ if(!flowOn||$('dialog').open||skip)return
+ const box=$('#demo'), distance=box.offsetHeight-$('#demo>.wrap').offsetHeight
+ if(distance<=0)return
+ let progress=Math.min(1,Math.max(0,-box.getBoundingClientRect().top/distance))
+ const next=progress<(step===0?.33:.29)?0:progress<(step===2?.67:.71)?1:2
+ if(step!==next){
+  let restore=$('#panel').contains(document.activeElement)
+  step=next;update()
+  if(restore)$('#moments [aria-pressed=true]').focus({preventScroll:true})
+ }
+}
+function queueFlow(){if(flowOn&&!flowFrame)flowFrame=requestAnimationFrame(follow)}
+function fitFlow(){
+ const box=$('#demo'),pin=$('#demo>.wrap')
+ if(!pin)return
+ const previous=flowOn, rect=box.getBoundingClientRect(), delta=box.offsetHeight
+ const allow=mode==='day'&&!quiet&&matchMedia('(min-width: 920px) and (min-height: 540px), (min-width: 360px) and (min-height: 750px)').matches
+ box.classList.toggle('flow',allow)
+ flowOn=allow&&pin.offsetHeight<=window.innerHeight+2
+ box.classList.toggle('flow',flowOn)
+ if(flowOn && innerWidth<920 && pin.scrollHeight>innerHeight+2){flowOn=false;box.classList.remove('flow')}
+ if(flowOn===previous){queueFlow();return}
+ if(rect.bottom<=0)window.scrollBy({top:box.offsetHeight-delta,behavior:'instant'})
+ else if(rect.top<0&&rect.bottom>window.innerHeight/2){
+  if(flowOn)positionRole()
+  else window.scrollTo({top:box.getBoundingClientRect().top+window.scrollY,behavior:'instant'})
+ }
+ queueFlow()
+}
+function mountFlow(){
+ if(!window.addEventListener)return
+ $('#demo .under small').insertAdjacentHTML('beforebegin','<button class="pass" data-go="skip">Пропустити демо ↓</button>')
+ $('#moments').insertAdjacentHTML('beforebegin','<div class="cue">Гортайте або оберіть роль · Демо</div><div class="manual">Натисніть на роль, щоб змінити екран</div>')
+ fitFlow()
+ window.addEventListener('scroll',queueFlow,{passive:true})
+ window.addEventListener('resize',()=>{cancelAnimationFrame(flowResize);flowResize=requestAnimationFrame(fitFlow)})
+ $('dialog').addEventListener('close',queueFlow)
+ document.fonts.ready.then(fitFlow)
+}
+
+render();mountFlow();mountSearch()
+</script></body></html>
